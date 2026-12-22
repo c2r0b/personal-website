@@ -1,0 +1,27 @@
+# Lorenzo Ganni
+
+> Senior Software Engineer based in Berlin, working remotely. I build AI-driven software factories at Domotz: agentic AI combined with deterministic pipelines. Earlier work was frontend architecture (microfrontend monorepos, React migrations, internal tooling), plus banking and defense projects in Italy. Languages: English, Italian.
+
+This is the portfolio of Lorenzo Ganni. The page lists current work, a career timeline, side projects, and ways to get in touch.
+
+## Current work
+- Senior Software Engineer at Domotz (Nov 2026 – present, Berlin, remote): building an AI-driven software factory that automates much of the company's frontend and backend development, combining agentic AI steps with deterministic pipelines.
+
+## Career
+- Domotz, Senior Software Engineer (Jun 2024 – Nov 2026, Pisa): customer-facing product in React and TypeScript, the move of all main products' frontends into a microfrontend monorepo, internal libraries and tooling, and product-facing MCP (Model Context Protocol) Apps.
+- Antlia, Frontend Developer (May 2023 – May 2024, Milan): frontend and backend features for banking clients (TypeScript, Node.js, Angular), led an autonomous team embedded with a client.
+- Drass, Full Stack Engineer (Jan 2018 – May 2023, Livorno): an internal web app for a defense-sector company (React, PHP, MariaDB) and an automated door access system (Arduino, C).
+- Zanichelli, Collaborator (Oct 2016): at 16, built a web app that emulates a Von Neumann machine, used to teach in high schools.
+
+## Projects
+- [Keenward](https://keenward.app): macOS app (beta) that shows what the apps and AI agents on your Mac are doing. Nothing leaves the Mac.
+- [VNMSim](https://vnmsim.c2r0b.ovh): open-source Von Neumann machine simulator you can watch run step by step. Used by students and teachers.
+- [Year 12,000](https://year12000.c2r0b.ovh): browser extension that shows every date on the web in the Human Era.
+- [tauri-plugin-context-menu](https://github.com/c2r0b/tauri-plugin-context-menu): native context menu plugin for Tauri, written in Rust.
+
+## Links
+- [Portfolio](https://lorenzo.c2r0b.ovh/)
+- [LinkedIn](https://www.linkedin.com/in/lorenzoganni)
+- [GitHub](https://github.com/c2r0b)
+- [Medium](https://medium.com/@c2r0b)
+- Email: lorenzo@c2r0b.ovh

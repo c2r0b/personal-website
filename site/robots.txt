@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://lorenzo.c2r0b.ovh/sitemap.xml

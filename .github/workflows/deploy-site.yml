@@ -49,13 +49,13 @@ jobs:
         with:
           persist-credentials: false
 
-      # Static checks: the page only loads fonts from Google Fonts and links to
-      # known addresses, and every local file it names is in the folder.
+      # Static checks: the page loads nothing from another site (fonts are
+      # served from /fonts) and links only to known addresses, and every local file it names is in the folder.
       - name: Check the landing page
         if: steps.ready.outputs.ready == 'true'
         run: |
           cd site
-          if grep -nE '(src|href)="https?://' index.html | grep -vE 'github\.com/c2r0b|linkedin\.com/in/lorenzoganni|medium\.com/@c2r0b|www\.domotz\.com|keenward\.app|vnmsim\.c2r0b\.ovh|year12000\.c2r0b\.ovh|lorenzo\.c2r0b\.ovh|fonts\.googleapis\.com|fonts\.gstatic\.com|schema\.org'; then
+          if grep -nE '(src|href)="https?://' index.html | grep -vE 'github\.com/c2r0b|linkedin\.com/in/lorenzoganni|medium\.com/@c2r0b|www\.domotz\.com|keenward\.app|vnmsim\.c2r0b\.ovh|year12000\.c2r0b\.ovh|lorenzo\.c2r0b\.ovh|schema\.org'; then
             echo "::error::index.html loads or links to an unexpected address."; exit 1
           fi
           missing=0
