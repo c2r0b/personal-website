@@ -120,6 +120,7 @@ html[data-theme="dark"] .themetoggle .moon { display: none; }
 .role-line { font-size: 16px; color: var(--ink-2); margin-bottom: 26px; display: flex; gap: 6px 10px; align-items: baseline; flex-wrap: wrap; }
 .role-line .dz { font: 600 clamp(22px, 2.2vw, 28px)/1 var(--serif); letter-spacing: -.015em; color: var(--blue); text-decoration: none; border-bottom: 2px solid var(--blue); padding-bottom: 2px; }
 .role-line .dz:hover { color: var(--ink); border-color: var(--ink); }
+.role-line .city::before { content: "· "; }
 .role-line i { width: 28px; height: 1.5px; background: var(--blue); display: inline-block; align-self: center; }
 h1 { text-wrap: balance; font-size: clamp(38px, 5.4vw, 72px); line-height: 1; letter-spacing: -.03em; }
 .u { position: relative; display: inline-block; white-space: nowrap; }
@@ -333,7 +334,7 @@ html[data-theme="dark"] .vtitle { background: #2b2b2f; color: #b9b9c0; }
 .contact .wrap { position: relative; }
 .mailplane { position: absolute; right: 0; top: 36px; width: clamp(200px, 28vw, 380px); pointer-events: none; }
 @media (max-width: 960px) { .head2 { grid-template-columns: minmax(0, 1fr); gap: 28px; } .head2 .doodle { max-width: 440px; } }
-@media (max-width: 720px) { .mailplane { position: static; width: 240px; margin-top: 36px; } }
+@media (max-width: 720px) { .mailplane { position: absolute; right: 0; top: 34px; width: 150px; margin: 0; } }
 /* factory steps */
 .fact .fs { cursor: pointer; }
 .fact .hit { fill: transparent; stroke: none; pointer-events: all; }
@@ -563,6 +564,64 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .pane, .js .pane, .js .pane[inert] { display: grid; opacity: 1; visibility: visible; padding: 0 0 22px; break-inside: avoid; }
   .shot-dark { display: none !important; } .shot-light { display: block !important; }
 }
+
+/* phones */
+@media (max-width: 480px) {
+  .wordmark { font-size: 17px; white-space: nowrap; gap: 8px; }
+  nav { gap: 0; }
+  nav a { padding: 12px 6px; }
+  nav a:nth-of-type(1) { display: none; }
+  .role-line { gap: 2px 10px; margin-bottom: 22px; }
+  .role-line i { display: none; }
+  .role-line > span:first-of-type { font-size: 15px; }
+  .role-line .city { flex: 0 0 100%; font-size: 15px; color: var(--ink-3); }
+  .role-line .city::before { content: none; }
+}
+@media (max-width: 380px) { nav a:nth-of-type(2) { display: none; } }
+@media (max-width: 720px) { .wordmark { padding: 7px 0; } .mail a { padding: 11px 0; } }
+
+/* factory on phones: a vertical flow instead of a sideways swipe */
+.factv { display: none; }
+@media (max-width: 720px) {
+  .facth { display: none; }
+  .factory .factv { display: block; min-width: 0; width: 100%; height: auto; overflow: visible; max-width: 420px; }
+}
+
+@media (max-width: 720px) {
+  /* stats side by side */
+  .stats { grid-template-columns: 1fr 1fr; margin-top: 30px; }
+  .stat, .stat:first-child { padding: 0 0 0 16px; border-top: 0; border-left: 1px solid var(--rule); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat b { font-size: 44px; }
+  .stat b.sm { font-size: 22px; padding: 9px 0 6px; }
+  .stat > span { font-size: 14px; margin-top: 8px; }
+  /* career rows: name on the left, bar on the right */
+  .axis, .rowb { grid-template-columns: 172px minmax(0, 1fr); }
+  .axis > :first-child { display: block; }
+  .rowb { padding: 11px 0; }
+  .rowb .who { padding: 0 8px 0 0; }
+  .rowb .who b { font-size: 14.5px; }
+  .rowb .who b .loc { margin-left: 1px; font-size: 11.5px; }
+  .years span { font-size: 11px; }
+  .years span:not(:nth-child(4n+1)) { display: none; }
+  .rowb .who > span:last-child { font-size: 12px; line-height: 1.3; display: block; }
+  .rowb[aria-selected="true"] .who { padding-left: 10px; margin-left: -10px; }
+  /* section drawings a bit smaller so content comes sooner */
+  .head2 .bulb { max-width: 150px; justify-self: start; }
+  .head2 { gap: 14px; }
+  .head2 .doodle.trail { max-width: 380px; }
+  /* stacked project cards: no equal-height spacing */
+  .duo .links { margin-top: 0; padding-top: 6px; }
+  .duo .proj > p { min-height: 0; }
+  .duo .proj + .proj { margin-top: 44px; }
+  .duo .frame { margin-bottom: 22px; }
+  .also { margin-top: 44px; padding-top: 24px; row-gap: 0; }
+  .repo { gap: 2px 16px; padding: 14px 0; }
+  /* Keenward mock needs more height to show its content */
+  .kscreen:not(.v) { aspect-ratio: 11 / 8; }
+  .kscreen:not(.v) .kpop { width: 78cqw; right: 3cqw; top: 4.5cqw; }
+}
+@media (min-width: 400px) and (max-width: 720px) { .about dd .it { white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -592,7 +651,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="role-line"><i aria-hidden="true"></i><span>Senior Software Engineer at</span> <a class="dz" href="https://www.domotz.com" target="_blank" rel="noopener">Domotz</a><span>· Berlin</span></p>
+        <p class="role-line"><i aria-hidden="true"></i><span>Senior Software Engineer at</span> <a class="dz" href="https://www.domotz.com" target="_blank" rel="noopener">Domotz</a><span class="city">Berlin</span></p>
         <h1><span class="sr-only">Lorenzo Ganni, Senior Software Engineer. </span>I build systems that<br>
           <span class="u">build software.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 2, 78 11, 120 6 S 200 3, 232 7 S 282 8, 298 4"/></svg></span></h1>
         <p class="sub">Right now at Domotz: <strong>AI-mixed software factories</strong>, agentic AI plus deterministic pipelines.</p>
@@ -634,7 +693,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </div>
 
       <div class="factory reveal">
-        <p class="swipe">Swipe to follow the flow →</p>
+        <div class="facth"><p class="swipe">Swipe to follow the flow →</p>
         <div class="scroll" tabindex="0" role="region" aria-label="Factory flow diagram, scrollable">
         <svg class="egg fact" viewBox="76 84 1024 216" role="img" aria-label="How an AI-driven software factory works: describe the task in a chat, plan with agentic AI and deterministic scripts, run in its own container, self-review until it's right, then human sign-off before shipping.">
           <defs>
@@ -688,7 +747,51 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
             <text class="f-hand f-ship" x="1052" y="178">ship it</text>
           </g>
         </svg>
-        </div>
+        </div></div>
+      <svg class="egg fact factv" viewBox="0 0 380 740" data-marks="145,290,435,580,640" role="img" aria-label="How an AI-driven software factory works: describe the task in a chat, plan with agentic AI and deterministic scripts, run in its own container, self-review until it's right, then human sign-off before shipping.">
+      <defs><filter id="rough-v" filterUnits="userSpaceOnUse" x="-20" y="0" width="420" height="760"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <g filter="url(#rough-v)">
+        <path class="f-line" data-path d="M60 80 V720"/>
+        <path class="f-flow" d="M60 80 V720" marker-end="url(#ah)"/>
+        <path class="f-acc loop" d="M300 511 C 374 511, 374 376, 304 376" stroke-dasharray="2 7" marker-end="url(#ah)"/>
+      </g>
+      <g class="fs fs1" transform="translate(-56,-70)"><rect class="hit" x="46" y="90" width="400" height="120"/>
+        <g filter="url(#rough)"><rect x="64" y="100" width="104" height="104" fill="var(--p-bg)"/><path class="f-st bub" d="M76 134 a12 12 0 0 1 12-12 h44 a12 12 0 0 1 12 12 v22 a12 12 0 0 1-12 12 h-24 l-20 16 v-16 h0 a12 12 0 0 1-12-12z"/>
+              <circle class="f-ink dot" cx="96" cy="145" r="3.2"/><circle class="f-ink dot" cx="110" cy="145" r="3.2"/><circle class="f-ink dot" cx="124" cy="145" r="3.2"/></g>
+        <text class="f-t l1" x="196" y="148" style="text-anchor:start">Describe</text><text class="f-s" x="196" y="170" style="text-anchor:start">in a chat</text>
+      </g>
+      <g class="fs fs2" transform="translate(-270,75)"><rect class="hit" x="260" y="90" width="400" height="120"/>
+        <g filter="url(#rough)"><rect x="278" y="100" width="104" height="104" fill="var(--p-bg)"/><path class="f-acc br" d="M284 150 C298 150 298 118 314 118 M284 150 C298 150 298 182 314 182 M346 118 C362 118 362 150 376 150 M346 182 C362 182 362 150 376 150"/>
+              <circle class="f-st" cx="330" cy="118" r="16"/>
+              <path class="f-fill spark" d="M330 109 L332.6 115.4 L339 118 L332.6 120.6 L330 127 L327.4 120.6 L321 118 L327.4 115.4Z"/>
+              <circle class="f-st" cx="330" cy="182" r="16"/></g>
+        <text class="f-t l2" x="410" y="148" style="text-anchor:start">Plan</text><text class="f-s" x="410" y="170" style="text-anchor:start">AI + scripts</text>
+      </g>
+      <g class="fs fs3" transform="translate(-490,220)"><rect class="hit" x="480" y="90" width="400" height="120"/>
+        <g filter="url(#rough)"><rect x="498" y="100" width="104" height="104" fill="var(--p-bg)"/><rect class="f-dim c1" x="542" y="102" width="56" height="56" rx="6" opacity=".55"/>
+              <rect class="f-dim c2" x="532" y="112" width="56" height="56" rx="6" opacity=".8"/>
+              <rect class="f-st" x="522" y="122" width="56" height="56" rx="6"/>
+              <path class="f-acc stripes" d="M537 132 V168 M550 132 V168 M563 132 V168" stroke-width="2"/></g>
+        <text class="f-t l3" x="630" y="148" style="text-anchor:start">Run</text><text class="f-s" x="630" y="170" style="text-anchor:start">own container</text>
+      </g>
+      <g class="fs fs4" transform="translate(-702,365)"><rect class="hit" x="692" y="90" width="400" height="120"/>
+        <g filter="url(#rough)"><rect x="710" y="100" width="104" height="104" fill="var(--p-bg)"/><g class="mag"><circle class="f-st" cx="762" cy="146" r="25"/>
+              <path class="f-st" d="M780 164 L798 182" stroke-width="5"/></g>
+              <path class="f-acc chk" d="M751 146 l8 8 l15 -17" stroke-width="3.2"/></g>
+        <text class="f-t l4" x="842" y="148" style="text-anchor:start">Check</text><text class="f-s" x="842" y="170" style="text-anchor:start">self-review</text>
+      </g>
+      <g class="fs fs5" transform="translate(-912,510)"><rect class="hit" x="902" y="90" width="400" height="120"/>
+        <g filter="url(#rough)"><rect x="920" y="100" width="104" height="104" fill="var(--p-bg)"/><rect x="947" y="124" width="50" height="58" fill="var(--p-bg)"/>
+              <path class="f-st" d="M944 120 V182 M1000 120 V182" stroke-width="3"/>
+              <circle class="f-st" cx="972" cy="140" r="10"/>
+              <path class="f-st" d="M955 178 C955 158 989 158 989 178"/>
+              <g class="badge"><circle class="f-fill" cx="1000" cy="118" r="13"/>
+              <path d="M993.5 118 l4.5 4.5 l8 -9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <text class="f-t l5" x="1052" y="148" style="text-anchor:start">Approve</text><text class="f-s" x="1052" y="170" style="text-anchor:start">human sign-off</text>
+      </g>
+      <text class="f-hand" x="326" y="450" style="text-anchor:end">until it's right</text>
+      <text class="f-hand f-ship" x="372" y="716" style="text-anchor:end">ship it</text>
+    </svg>
       </div>
 
       <div class="stats reveal">
@@ -1099,14 +1202,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         })(performance.now());
       });
     }
-    var LL = loop.getTotalLength();
+    var LL = loop.getTotalLength(), M = (svg.getAttribute('data-marks') || '180,400,612,822,912').split(',').map(Number);
     act(0);
-    leg(line, 0, 180).then(function () { act(1); return leg(line, 180, 400); })
-      .then(function () { act(2); return leg(line, 400, 612); })
+    leg(line, 0, M[0]).then(function () { act(1); return leg(line, M[0], M[1]); })
+      .then(function () { act(2); return leg(line, M[1], M[2]); })
       .then(function () { act(3); svg.classList.add('retry'); return leg(loop, 0, LL); })
-      .then(function () { svg.classList.remove('retry'); act(2); return leg(line, 400, 612); })
-      .then(function () { act(3); return leg(line, 612, 822); })
-      .then(function () { act(4); return leg(line, 822, 912); })
+      .then(function () { svg.classList.remove('retry'); act(2); return leg(line, M[1], M[2]); })
+      .then(function () { act(3); return leg(line, M[2], M[3]); })
+      .then(function () { act(4); return leg(line, M[3], M[4]); })
       .then(function () { svg.removeChild(dot); svg._busy = false; flash(svg, 'go', 700); });
   });
   on('.stack', function (el) { flash(el, 'go', 1000); });
