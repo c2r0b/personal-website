@@ -8,7 +8,7 @@ This is the portfolio of Lorenzo Ganni. The page lists current work, a career ti
 - Senior Software Engineer at Domotz (Nov 2026 – present, Berlin, remote): building an AI-driven software factory that automates much of the company's frontend and backend development, combining agentic AI steps with deterministic pipelines.
 
 ## Career
-- Domotz, Senior Software Engineer (Jun 2024 – Nov 2026, Pisa): customer-facing product in React and TypeScript, the move of all main products' frontends into a microfrontend monorepo, internal libraries and tooling, and product-facing MCP (Model Context Protocol) Apps.
+- Domotz, Senior Software Engineer (Jun 2024 – Nov 2026, Pisa): led a task force building internal libraries, tooling and AI-agent workflows (an early software factory); led development of product-facing MCP (Model Context Protocol) Apps; co-drove the company-wide move of all product frontends into a microfrontend monorepo, migrating legacy code to React; built the main customer-facing product with React and TypeScript.
 - Antlia, Frontend Developer (May 2023 – May 2024, Milan): frontend and backend features for banking clients (TypeScript, Node.js, Angular), led an autonomous team embedded with a client.
 - Drass, Full Stack Engineer (Jan 2018 – May 2023, Livorno): an internal web app for a defense-sector company (React, PHP, MariaDB) and an automated door access system (Arduino, C).
 - Zanichelli, Collaborator (Oct 2016): at 16, built a web app that emulates a Von Neumann machine, used to teach in high schools.

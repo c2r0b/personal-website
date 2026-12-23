@@ -59,7 +59,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://lorenzo.c2r0b.ovh/#website","url":"https://lorenzo.c2r0b.ovh/","name":"Lorenzo Ganni","inLanguage":"en","publisher":{"@id":"https://lorenzo.c2r0b.ovh/#me"}},
- {"@type":"ProfilePage","@id":"https://lorenzo.c2r0b.ovh/#profile","url":"https://lorenzo.c2r0b.ovh/","name":"Lorenzo Ganni — Senior Software Engineer","inLanguage":"en","isPartOf":{"@id":"https://lorenzo.c2r0b.ovh/#website"},"dateCreated":"2026-12-22T12:00:00+01:00","dateModified":"2026-12-22T12:00:00+01:00","mainEntity":{"@id":"https://lorenzo.c2r0b.ovh/#me"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://lorenzo.c2r0b.ovh/og.png","width":1200,"height":630}},
+ {"@type":"ProfilePage","@id":"https://lorenzo.c2r0b.ovh/#profile","url":"https://lorenzo.c2r0b.ovh/","name":"Lorenzo Ganni — Senior Software Engineer","inLanguage":"en","isPartOf":{"@id":"https://lorenzo.c2r0b.ovh/#website"},"dateCreated":"2026-12-22T12:00:00+01:00","dateModified":"2026-12-23T12:00:00+01:00","mainEntity":{"@id":"https://lorenzo.c2r0b.ovh/#me"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://lorenzo.c2r0b.ovh/og.png","width":1200,"height":630}},
  {"@type":"Person","@id":"https://lorenzo.c2r0b.ovh/#me","name":"Lorenzo Ganni","givenName":"Lorenzo","familyName":"Ganni","url":"https://lorenzo.c2r0b.ovh/","mainEntityOfPage":{"@id":"https://lorenzo.c2r0b.ovh/#profile"},
   "image":{"@type":"ImageObject","url":"https://lorenzo.c2r0b.ovh/photo.jpg","width":200,"height":200},
   "jobTitle":"Senior Software Engineer",
@@ -119,8 +119,15 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .logo { width: 30px; height: 30px; flex: none; }
 .logo-l { font: 700 18px var(--serif); fill: var(--paper); }
 nav { display: flex; align-items: center; gap: 28px; font-size: 14px; }
-nav a { text-decoration: none; color: var(--ink-2); }
-nav a:hover { color: var(--blue); }
+nav { position: relative; }
+nav a { text-decoration: none; color: var(--ink-2); transition: color .2s; }
+nav a:hover, nav a:focus-visible { color: var(--ink); }
+nav a.active { color: var(--blue); }
+.nav-ind { position: absolute; left: 0; top: 0; height: 8px; width: 0; opacity: 0; pointer-events: none; background: var(--blue);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 10 1, 16 7, 26 4 S 44 2, 58 5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C 10 1, 16 7, 26 4 S 44 2, 58 5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.nav-ind.ready { transition: transform .45s cubic-bezier(.3,1.5,.5,1), width .45s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
+@media (hover: none), (max-width: 720px) { .nav-ind { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-ind.ready { transition: none; } }
 .themetoggle { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); cursor: pointer; display: grid; place-items: center; }
 .themetoggle:hover { color: var(--blue); border-color: var(--blue); }
 .themetoggle .sun { display: none; }
@@ -227,7 +234,7 @@ h1 { text-wrap: balance; font-size: clamp(38px, 5.4vw, 72px); line-height: 1; le
 .rowb[aria-selected="true"] .gbar { background: var(--blue); }
 .gbar.live { border-radius: 4px 12px 12px 4px; }
 .gbar.live::after { content: ""; position: absolute; right: 3px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--paper); }
-.detail { margin-top: 36px; padding-top: 34px; border-top: 1px solid var(--ink); }
+.detail { margin-top: 28px; padding-top: 26px; }
 .pane { display: grid; grid-template-columns: 230px minmax(0, 1fr); align-content: start; padding: 0 0 36px; }
 .pane:focus-visible { outline-offset: 8px; }
 .js .detail { display: grid; }
@@ -237,13 +244,13 @@ h1 { text-wrap: balance; font-size: clamp(38px, 5.4vw, 72px); line-height: 1; le
 .detail .when small { display: block; margin-top: 10px; font: 400 14px var(--sans); color: var(--ink-3); letter-spacing: 0; }
 .detail h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.01em; }
 .detail .org { margin-top: 6px; color: var(--ink-2); font-weight: 500; }
-.detail ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 70ch; }
-.detail li { position: relative; padding-left: 22px; color: var(--ink-2); font-size: 16px; }
+.detail ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 92ch; }
+.detail li { position: relative; padding-left: 22px; color: var(--ink-2); font-size: 15.5px; }
 .detail li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--blue); }
 .detail .note { margin-top: 20px; color: var(--ink-2); max-width: 64ch; }
 .detail .tech { margin-top: 20px; font-size: 14px; color: var(--ink-3); }
 .detail .tech b { color: var(--ink); font-weight: 600; margin-right: 8px; }
-.stepper { display: none; gap: 10px; margin: 28px 0 0 230px; }
+.stepper { display: none; gap: 10px; margin: 22px 0 0 230px; }
 .js .stepper { display: flex; }
 .stepper button { min-height: 44px; font: 600 14px var(--sans); color: var(--ink); background: transparent; border: 1.5px solid var(--rule); border-radius: 8px; height: 40px; padding: 0 16px; cursor: pointer; }
 .stepper button:hover:not([aria-disabled="true"]) { border-color: var(--blue); color: var(--blue); }
@@ -261,7 +268,7 @@ html[data-theme="dark"] .shot-light { display: none; }
 .duo .proj { display: flex; flex-direction: column; }
 .duo .frame { margin-bottom: 28px; }
 .duo .proj > p { max-width: none; min-height: 3.2em; }
-.duo .links { margin-top: auto; padding-top: 22px; }
+.duo .links { margin-top: 0; padding-top: 0; }
 /* Keenward app mock (content from keenward.app) */
 .kscreen { --k-glass: rgba(255,255,255,.9); --k-ink: #15171c; --k-dim: #6a6f7a; --k-tile: rgba(20,24,34,.06); --k-line: rgba(20,24,34,.1); --k-teal: #0e6e5c; --k-amber: #b26a00; container-type: inline-size; position: relative; aspect-ratio: 13 / 8; overflow: hidden; background: linear-gradient(140deg, #d3e2f3, #c6dde4 48%, #e4dccb); }
 html[data-theme="dark"] .kscreen { --k-glass: rgba(30,33,40,.92); --k-ink: #eef0f4; --k-dim: #9ba0ad; --k-tile: rgba(255,255,255,.07); --k-line: rgba(255,255,255,.1); --k-teal: #4fbfa6; --k-amber: #f5a524; background: linear-gradient(140deg, #1b2742, #16313a 48%, #2a2530); }
@@ -406,12 +413,12 @@ html[data-theme="dark"] .vtitle { background: #2b2b2f; color: #b9b9c0; }
 .where dt { font: 600 12px/1.9 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .where dd { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.7; }
 .it-hover { position: relative; display: inline-block; cursor: pointer; border-bottom: 1.5px dotted var(--blue); outline-offset: 4px; }
-.pizza { --p-bg: var(--paper); position: absolute; left: 100%; top: 50%; width: 66px; height: 66px; margin: -33px 0 0 16px; max-width: none; pointer-events: none; opacity: 0; transform: scale(.2) rotate(-40deg); }
+.pizza { --p-bg: var(--paper); position: absolute; left: 100%; top: 50%; width: 112px; height: 81px; margin: -41px 0 0 14px; max-width: none; pointer-events: none; opacity: 0; transform: scale(.3) translateY(8px); transform-origin: 20% 60%; }
 .it-hover:hover .pizza, .it-hover:focus .pizza, .it-hover.on .pizza { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: no-preference) {
   .pizza { transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .2s; }
-  @keyframes pizza-spin { to { transform: rotate(360deg); } }
-  .it-hover:hover .pizza, .it-hover:focus .pizza, .it-hover.on .pizza { animation: pizza-spin 9s linear .5s infinite; }
+  .pizza .slice { transition: transform .6s cubic-bezier(.3,1.5,.5,1) .35s; }
+  .it-hover:hover .pizza .slice, .it-hover:focus .pizza .slice, .it-hover.on .pizza .slice { transform: translate(11px, 9px); }
 }
 .berlin .wave { opacity: .35; }
 .berlin .note { opacity: 0; }
@@ -629,6 +636,10 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .head2 .bulb { max-width: 150px; justify-self: start; }
   .head2 { gap: 14px; }
   .head2 .doodle.trail { max-width: 380px; }
+  /* career: on phones the buttons sit right under the chart, so they never drift away from the text */
+  .gantt { display: flex; flex-direction: column; }
+  .gantt .stepper { order: 2; margin: 18px 0 0; }
+  .gantt .detail { order: 3; margin-top: 18px; }
   /* stacked project cards: no equal-height spacing */
   .duo .links { margin-top: 0; padding-top: 6px; }
   .duo .proj > p { min-height: 0; }
@@ -862,7 +873,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
                 <g class="bx bx3"><rect class="bx-s bx-ok" x="156" y="48" width="34" height="34" rx="5"/><path class="bx-chk on" d="M165 66 l7 7 l12 -14"/></g>
               </g></g>
               <text class="d-note ok" x="150" y="30">shipped</text>
-            </svg></div><div class="what"><h3>Senior Software Engineer</h3><p class="org">Domotz · Full-time</p><ul><li>Built an AI-driven software factory that automates most frontend and backend development for the company's core products, combining agentic AI steps with deterministic pipelines in complex, curated workflows.</li><li>Set up a new remote development hub from scratch and lead its engineering work, speeding up delivery of the main products by 10x+ and reporting directly to the CTO.</li></ul><p class="tech"><b>Skills</b>AI Agents · Software Factories · TypeScript · Rust · Kubernetes</p></div></div>
+            </svg></div><div class="what"><h3>Senior Software Engineer</h3><p class="org">Domotz · Full-time</p><ul><li>Built an AI-driven software factory that automates most frontend and backend development, combining agentic AI steps with deterministic pipelines.</li><li>Set up a new remote development hub from scratch and lead its engineering work, speeding up delivery by 10x+ and reporting directly to the CTO.</li></ul><p class="tech"><b>Skills</b>AI Agents · Software Factories · TypeScript · Rust · Kubernetes</p></div></div>
           <div class="pane" role="tabpanel" id="pane-dom-prev" aria-labelledby="tab-dom-prev" tabindex="0"><div class="when">Jun 2024 – Nov 2026<small>Pisa, Tuscany, Italy · Hybrid</small>
             <svg class="doodle egg pd mono" viewBox="0 0 220 116" aria-hidden="true" focusable="false">
               <g filter="url(#sketch)">
@@ -872,7 +883,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
                 <g class="mv"><rect class="tile" x="96" y="67" width="46" height="36" rx="5"/><path class="ln" d="M103 78 H134 M103 88 H122"/></g>
               </g>
               <text class="d-note note" x="156" y="36">merged!</text>
-            </svg></div><div class="what"><h3>Senior Software Engineer</h3><p class="org">Domotz · Full-time</p><ul><li>Developed the company's main customer-facing product with React and TypeScript, working closely with product managers and designers.</li><li>Was one of the main drivers of the company-wide move of all main products' frontends into a microfrontend monorepo, including migrating legacy code to React.</li><li>Led a task force that built internal libraries and tooling for frontend engineers, speeding up their work and cutting tech debt to a fraction of what it was.</li><li>Led development of product-facing MCP (Model Context Protocol) Apps.</li></ul><p class="tech"><b>Skills</b>React.js · Node.js</p></div></div>
+            </svg></div><div class="what"><h3>Senior Software Engineer</h3><p class="org">Domotz · Full-time</p><ul><li>Led a task force building internal libraries, tooling and AI-agent workflows: an early software factory that sped up delivery and slashed tech debt</li><li>Led development of product-facing MCP Apps</li><li>Co-drove the company-wide move of all product frontends into a microfrontend monorepo, migrating legacy code to React</li><li>Built the main customer-facing product with React and TypeScript</li></ul><p class="tech"><b>Skills</b>React.js · Node.js</p></div></div>
           <div class="pane" role="tabpanel" id="pane-antlia" aria-labelledby="tab-antlia" tabindex="0"><div class="when">May 2023 – May 2024<small>Milan, Lombardy, Italy · Remote</small>
             <svg class="doodle egg pd bank" viewBox="0 0 220 116" aria-hidden="true" focusable="false">
               <g filter="url(#sketch)">
@@ -883,7 +894,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
                 <path class="f-acc shk" d="M104 76 V70 a6 6 0 0 1 12 0 V76"/>
               </g>
               <text class="d-note note" x="218" y="36" text-anchor="end">secure</text>
-            </svg></div><div class="what"><h3>Frontend Developer</h3><p class="org">Antlia · Full-time</p><ul><li>Built frontend and backend features for major banking clients (TypeScript, Node.js, Angular).</li><li>Led an autonomous team embedded with a client, building integrations with Microsoft management software.</li><li>Dealt on site at the Milan offices directly with clients and intermediaries.</li></ul><p class="tech"><b>Skills</b>TypeScript · Node.js · Angular · PHP · React.js</p></div></div>
+            </svg></div><div class="what"><h3>Frontend Developer</h3><p class="org">Antlia · Full-time</p><ul><li>Built frontend and backend features for major banking clients (TypeScript, Node.js, Angular).</li><li>Led an autonomous team embedded with a client, building integrations with Microsoft management software.</li><li>Worked on site with clients at the Milan offices.</li></ul><p class="tech"><b>Skills</b>TypeScript · Node.js · Angular · PHP · React.js</p></div></div>
           <div class="pane" role="tabpanel" id="pane-drass" aria-labelledby="tab-drass" tabindex="0"><div class="when">Jan 2018 – May 2023<small>Livorno, Tuscany, Italy · Remote</small>
             <svg class="doodle egg pd door" viewBox="0 0 220 116" aria-hidden="true" focusable="false">
               <g filter="url(#sketch)">
@@ -896,7 +907,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
                 <circle class="led" cx="192" cy="68" r="5"/>
               </g>
               <text class="d-note note" x="170" y="34">open!</text>
-            </svg></div><div class="what"><h3>Full Stack Engineer</h3><p class="org">Drass · Contract</p><ul><li>Led full-stack development of an internal web app that automated workflows across every department of a defense-sector company, with security and compliance as top priorities (React, PHP, MariaDB).</li><li>Designed and built an automated door system for controlled access to buildings and restricted areas (Arduino, C).</li></ul><p class="tech"><b>Skills</b>React.js · PHP · MariaDB · Arduino · C</p></div></div>
+            </svg></div><div class="what"><h3>Full Stack Engineer</h3><p class="org">Drass · Contract</p><ul><li>Led development of an internal web app that automated workflows across a defense-sector company, with security and compliance first (React, PHP, MariaDB).</li><li>Built an automated door system for controlled building access (Arduino, C).</li></ul><p class="tech"><b>Skills</b>React.js · PHP · MariaDB · Arduino · C</p></div></div>
           <div class="pane" role="tabpanel" id="pane-zan" aria-labelledby="tab-zan" tabindex="0"><div class="when">Oct 2016<small>Italy · Remote</small>
             <svg class="doodle egg pd vn" viewBox="0 0 220 116" aria-hidden="true" focusable="false">
               <g filter="url(#sketch)">
@@ -908,7 +919,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
               <circle class="pk" cx="138" cy="57" r="5"/>
               <text class="d-note" x="18" y="24">at 16</text>
               <text class="d-note note" x="110" y="104" text-anchor="middle">fetch!</text>
-            </svg></div><div class="what"><h3>Collaborator</h3><p class="org">Zanichelli editore S.p.A · Contract</p><p class="note">At 16, built and sold Zanichelli a web app that emulates a Von Neumann machine. It is used to teach in high schools and is referenced in technical textbooks published in Italy and Spain.</p><p class="tech"><b>Skills</b>Web Design · JavaScript</p></div></div>
+            </svg></div><div class="what"><h3>Collaborator</h3><p class="org">Zanichelli editore S.p.A · Contract</p><ul><li>At 16, built and sold Zanichelli a web app emulating a Von Neumann machine.</li><li>Now used to teach in high schools and cited in textbooks in Italy and Spain.</li></ul><p class="tech"><b>Skills</b>Web Design · JavaScript</p></div></div>
         </div>
         <div class="stepper"><button type="button" id="earlier" aria-label="Earlier role">← Earlier</button><button type="button" id="later" aria-label="Later role">Later →</button></div>
       </div>
@@ -1027,7 +1038,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <dl>
           <div><dt>Base</dt><dd>Berlin, Germany</dd></div>
           <div><dt>Work</dt><dd>Remote</dd></div>
-          <div><dt>Before</dt><dd><span class="it-hover" tabindex="0">Tuscany, Italy<svg class="pizza" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><g filter="url(#sketch)"><circle class="f-st" cx="28" cy="28" r="22"/><circle class="f-dim" cx="28" cy="28" r="16.5"/><path class="f-line" d="M28 28 L45 36 M28 28 L12 40 M28 28 L31 11"/><circle class="f-acc thin" cx="20" cy="21" r="3"/><circle class="f-acc thin" cx="35" cy="20" r="3"/><circle class="f-acc thin" cx="31" cy="35" r="3"/><circle class="f-acc thin" cx="19" cy="34" r="3"/><circle class="f-acc thin" cx="40" cy="30" r="2.6"/></g></svg></span></dd></div>
+          <div><dt>Before</dt><dd><span class="it-hover" tabindex="0">Tuscany, Italy<svg class="pizza" viewBox="0 0 88 64" aria-hidden="true" focusable="false"><g filter="url(#sketch)"><path class="f-st" d="M7 26 v5 A27 12.5 0 0 0 61 31 v-5"/><ellipse class="f-st" cx="34" cy="26" rx="27" ry="12.5"/><ellipse class="f-dim" cx="34" cy="26" rx="21" ry="9.4"/><path class="f-dim" d="M34 26 L16.6 16.4 M34 26 L43.2 14.3 M34 26 L60.1 22.8 M34 26 L8.6 30.3 M34 26 L11.9 18.8"/><ellipse class="f-acc thin" cx="24" cy="22" rx="4.2" ry="1.9"/><ellipse class="f-acc thin" cx="35" cy="19.5" rx="4.2" ry="1.9"/><ellipse class="f-acc thin" cx="43" cy="24" rx="4.2" ry="1.9"/><ellipse class="f-acc thin" cx="27" cy="29" rx="4.2" ry="1.9"/><ellipse class="f-acc thin" cx="46" cy="28.5" rx="4.2" ry="1.9"/><path d="M34 26 L56.1 33.2 A27 12.5 0 0 1 36.4 38.5 Z" fill="var(--p-bg)" stroke="none"/><path d="M56.1 33.2 L56.1 39.2 A27 12.5 0 0 1 36.4 44.5 L36.4 38.5 Z" fill="var(--p-bg)" stroke="none"/><path class="f-line" d="M34 26 L56.1 33.2 M34 26 L36.4 38.5" stroke-dasharray="2 3"/><g class="slice"><path class="f-st" d="M34 26 L56.1 33.2 A27 12.5 0 0 1 36.4 38.5 Z" stroke-width="1.8"/><path class="f-st" d="M56.1 33.2 L56.1 39.2 A27 12.5 0 0 1 36.4 44.5 L36.4 38.5" fill="none"/><ellipse class="f-acc thin" cx="41.4" cy="32.0" rx="3.6" ry="1.7"/></g></g></svg></span></dd></div>
           <div><dt>Time zone</dt><dd>Central European Time</dd></div>
         </dl>
       </div>
@@ -1237,6 +1248,40 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   on('.mono, .bank, .door, .vn', function (el) { flash(el, 'go', 2300); });
   on('.belt', function (el) { if (el._run) return; el._run = 1; el.classList.add('go'); setTimeout(function () { el.classList.remove('go'); el._run = 0; }, 1500); });
   on('.egg-me', function (el) { var w = el.closest('.who'); if (w) flash(w, 'hi', 900); });
+})();
+
+/* header menu: a hand-drawn squiggle follows the pointer and rests under the current section */
+(function () {
+  var nav = document.querySelector('header.top nav'); if (!nav) return;
+  var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var ind = document.createElement('span'); ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true'); nav.appendChild(ind);
+  var active = null, hovering = false;
+  function place(a) {
+    if (!a || getComputedStyle(a).display === 'none') { ind.style.opacity = 0; return; }
+    var n = nav.getBoundingClientRect(), r = a.getBoundingClientRect(), pad = parseFloat(getComputedStyle(a).paddingLeft) || 0, w = r.width - pad * 2;
+    ind.style.width = w + 'px';
+    ind.style.transform = 'translate(' + (r.left - n.left + pad) + 'px,' + (r.bottom - n.top - 2) + 'px)';
+    ind.style.opacity = 1;
+  }
+  function spy() {
+    var ids = links.map(function (a) { return a.getAttribute('href').slice(1); }), cur = null;
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 140) cur = id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
+    var next = cur && links.filter(function (a) { return a.getAttribute('href') === '#' + cur; })[0] || null;
+    if (next === active) return;
+    links.forEach(function (a) { a.classList.toggle('active', a === next); if (a === next) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    active = next; if (!hovering) place(active);
+  }
+  links.forEach(function (a) {
+    a.addEventListener('mouseenter', function () { hovering = true; place(a); });
+    a.addEventListener('focus', function () { hovering = true; place(a); });
+    a.addEventListener('blur', function () { hovering = false; place(active); });
+  });
+  nav.addEventListener('mouseleave', function () { hovering = false; place(active); });
+  var tick = false; window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; spy(); }); }, { passive: true });
+  window.addEventListener('resize', function () { if (!hovering) place(active); spy(); });
+  spy(); place(active);
+  (document.fonts && document.fonts.ready || Promise.resolve()).then(function () { place(active); requestAnimationFrame(function () { ind.classList.add('ready'); }); });
 })();
 </script>
 </body>
