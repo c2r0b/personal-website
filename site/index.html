@@ -309,7 +309,7 @@ html[data-theme="dark"] .vtitle { background: #2b2b2f; color: #b9b9c0; }
 @container (max-width: 470px) { .kp-ai, .kp-label { display: none; } .kpop { font-size: max(10px, 2.35cqw); } }
 .proj-head { display: flex; align-items: center; gap: 16px; }
 .proj-head > div { display: flex; flex-direction: column; justify-content: center; gap: 9px; min-height: 56px; }
-.proj-head img, .also > img, .tile { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+.proj-head img, .tile { width: 56px; height: 56px; border-radius: 13px; flex: none; }
 .tile { background: var(--ink); color: var(--on-ink); display: grid; place-items: center; font: 600 17px var(--serif); letter-spacing: -.02em; }
 .proj .meta { margin: 0; font-size: 13px; line-height: 1.2; color: var(--ink-3); max-width: none; }
 /* trim text boxes to cap-height / baseline so the visible lettering centers on the icon */
@@ -317,13 +317,8 @@ html[data-theme="dark"] .vtitle { background: #2b2b2f; color: #b9b9c0; }
 .proj h3 { font-size: 30px; letter-spacing: -.02em; line-height: 1; }
 .proj p { margin-top: 18px; color: var(--ink-2); font-size: 17px; max-width: 34ch; }
 .proj .links { margin-top: 20px; display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
-.proj .links a, .also .alinks a { padding: 12px 0; }
-.also { margin-top: clamp(56px, 7vw, 96px); padding-top: 28px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; }
-.also h3 { font-size: 24px; letter-spacing: -.01em; }
-.also p { margin-top: 4px; color: var(--ink-2); font-size: 16px; }
-.alinks { display: flex; gap: 14px 24px; flex-wrap: wrap; }
-.also .alinks a { font-weight: 600; font-size: 15px; }
-.repos { margin-top: 60px; border-top: 1px solid var(--ink); }
+.proj .links a { padding: 12px 0; }
+.repos { margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--ink); }
 .repos .t { padding: 14px 0 0; }
 .repo { display: grid; grid-template-columns: 1.1fr 1.4fr auto; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
 .repo:hover b { color: var(--blue); }
@@ -593,8 +588,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .axis > :first-child { display: none; }
   .rowb .who { padding: 0 0 10px; }
   .detail .when { padding-bottom: 18px; }
-  .also { grid-template-columns: auto 1fr; }
-  .also .alinks { grid-column: 1 / -1; }
   .repo { grid-template-columns: 1fr auto; }
   .repo span { grid-column: 1 / -1; grid-row: 2; }
   .about dl div { grid-template-columns: 1fr; gap: 4px; }
@@ -670,7 +663,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .duo .proj > p { min-height: 0; }
   .duo .proj + .proj { margin-top: 44px; }
   .duo .frame { margin-bottom: 22px; }
-  .also { margin-top: 44px; padding-top: 24px; row-gap: 0; }
+  .repos { margin-top: 44px; }
   .repo { gap: 2px 16px; padding: 14px 0; }
   /* Keenward mock needs more height to show its content */
   .kscreen:not(.v) { aspect-ratio: 11 / 8; }
@@ -744,8 +737,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 <span class="ln" aria-hidden="true">5</span>  role:     <span class="s">"Senior Software Engineer"</span>,
 <span class="ln" aria-hidden="true">6</span>  company:  <span class="s">"<a href="https://www.domotz.com" target="_blank" rel="noopener">Domotz</a>"</span>,
 <span class="ln" aria-hidden="true">7</span>  building: <span class="s">"AI software factory"</span>,
-<span class="ln" aria-hidden="true">8</span>  stack:    [<span class="s">"TypeScript"</span>, <span class="s">"React"</span>,
-<span class="ln" aria-hidden="true">9</span>             <span class="s">"Rust"</span>, <span class="s">"Kubernetes"</span>],
+<span class="ln" aria-hidden="true">8</span>  agents:   [<span class="s">"Claude"</span>, <span class="s">"MCP Apps"</span>,
+<span class="ln" aria-hidden="true">9</span>             <span class="s">"LLM workflows"</span>],
 <span class="ln" aria-hidden="true">10</span>  speaks:   [<span class="s">"en"</span>, <span class="s">"it"</span>],
 <span class="ln" aria-hidden="true">11</span>  github:   <span class="s">"<a href="https://github.com/c2r0b" target="_blank" rel="noopener">c2r0b</a>"</span>,
 <span class="ln" aria-hidden="true">12</span>};<span class="caret"></span></pre>
@@ -1031,12 +1024,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           <p>A Von Neumann machine you can watch run, one step at a time. Used by students and teachers, and referenced in textbooks.</p>
           <div class="links"><a href="https://vnmsim.c2r0b.ovh" target="_blank" rel="noopener" aria-label="Open VNMSim, the Von Neumann machine simulator">Open it <span aria-hidden="true">↗</span></a><a href="https://github.com/c2r0b/vnmsim" target="_blank" rel="noopener" aria-label="VNMSim source code on GitHub">Source <span aria-hidden="true">↗</span></a></div>
         </article>
-      </div>
-
-      <div class="also reveal">
-        <img src="img/year12000-icon.svg" width="56" height="56" alt="" loading="lazy" decoding="async">
-        <div><h3>Year 12,000</h3><p>Browser extension that shows every date on the web in the Human Era.</p></div>
-        <div class="alinks"><a href="https://year12000.c2r0b.ovh" target="_blank" rel="noopener" aria-label="Open the Year 12,000 website">Website <span aria-hidden="true">↗</span></a><a href="https://github.com/c2r0b/year-12000" target="_blank" rel="noopener" aria-label="Year 12,000 browser extension source code on GitHub">Source <span aria-hidden="true">↗</span></a></div>
       </div>
 
       <div class="repos reveal">

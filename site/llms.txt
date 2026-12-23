@@ -16,7 +16,6 @@ This is the portfolio of Lorenzo Ganni. The page lists current work, a career ti
 ## Projects
 - [Keenward](https://keenward.app): macOS app (beta) that shows what the apps and AI agents on your Mac are doing. Nothing leaves the Mac.
 - [VNMSim](https://vnmsim.c2r0b.ovh): open-source Von Neumann machine simulator you can watch run step by step. Used by students and teachers.
-- [Year 12,000](https://year12000.c2r0b.ovh): browser extension that shows every date on the web in the Human Era.
 - [tauri-plugin-context-menu](https://github.com/c2r0b/tauri-plugin-context-menu): native context menu plugin for Tauri, written in Rust.
 
 ## Links
