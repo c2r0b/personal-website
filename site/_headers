@@ -22,6 +22,9 @@ https://:project.pages.dev/*
 /og.png
   Cache-Control: public, max-age=86400
 
+/Lorenzo-Ganni-CV.pdf
+  Cache-Control: public, max-age=3600
+
 /favicon.ico
   Cache-Control: public, max-age=604800
 

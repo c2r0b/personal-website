@@ -21,6 +21,7 @@ This is the portfolio of Lorenzo Ganni. The page lists current work, a career ti
 
 ## Links
 - [Portfolio](https://lorenzo.c2r0b.ovh/)
+- [CV as PDF](https://lorenzo.c2r0b.ovh/Lorenzo-Ganni-CV.pdf)
 - [LinkedIn](https://www.linkedin.com/in/lorenzoganni)
 - [GitHub](https://github.com/c2r0b)
 - [Medium](https://medium.com/@c2r0b)
